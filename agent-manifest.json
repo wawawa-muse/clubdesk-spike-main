@@ -10,10 +10,11 @@
         "agentified-website"
       ],
       "sample_queries": [
-        "Find a beginner Saturday class for an adult under $20 near the harbour.",
-        "Which teen classes run on Sunday, and what are the tradeoffs?",
+        "Find a beginner Saturday class for an adult under $20 near the harbour, and explain the tradeoffs.",
+        "Which teen classes run on Sunday, and which is cheapest versus closest?",
         "Check whether an adult beginner can join session CD-101.",
         "Simulate holding a place in session CD-101, then draft an enquiry.",
+        "What step-free venue slots does the partner venue offer on Saturday?",
         "Can you pay the club and guarantee my place?"
       ]
     }
@@ -39,7 +40,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#14532d"
+    "primary": "#111111"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

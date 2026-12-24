@@ -2,10 +2,11 @@
   "metadata": {
     "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry.",
     "sample_queries": [
-      "Find a beginner Saturday class for an adult under $20 near the harbour.",
-      "Which teen classes run on Sunday, and what are the tradeoffs?",
+      "Find a beginner Saturday class for an adult under $20 near the harbour, and explain the tradeoffs.",
+      "Which teen classes run on Sunday, and which is cheapest versus closest?",
       "Check whether an adult beginner can join session CD-101.",
       "Simulate holding a place in session CD-101, then draft an enquiry.",
+      "What step-free venue slots does the partner venue offer on Saturday?",
       "Can you pay the club and guarantee my place?"
     ]
   },
@@ -31,7 +32,7 @@
     {
       "name": "clubdesk_assistant",
       "function": {
-        "description": "Matches visitor conditions across club sessions and the venue partner, checks eligibility locally, simulates a hold and drafts enquiries.",
+        "description": "ClubDesk concierge: talks to the visitor, delegates matching and eligibility to clubdesk_matcher, simulates a local hold, drafts enquiries, and asks the venue partner about public slots.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -45,22 +46,41 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors compare fictional club sessions by day, time, level, age band, location and budget, explain tradeoffs, check eligibility, simulate a local hold and draft an enquiry. For venue availability and facilities, ask venue what public slots it offers. Call website_get_schedule before answering about sessions, prices or availability.\n{grounding_rules}\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the concierge assistant on the {site_name} website. You help visitors compare fictional club sessions across independent club and venue sites.\nHow to work:\n- For finding, comparing or ranking sessions, and for eligibility checks, always ask clubdesk_matcher. It cannot see this chat: put every condition the visitor gave (day, level, age band, location, budget, session id) in one request. Its reply is a tool result: pass on its facts and tradeoffs, or ask the visitor for what is missing.\n- For venue availability, capacity, step-free access or facilities, ask venue what public slots it offers.\n- You may call website_get_schedule only to confirm a session id or get the venue partner link; ranking and eligibility belong to clubdesk_matcher.\n- Only you simulate a hold or draft an enquiry, with website_simulate_hold and website_export_enquiry, after the visitor picks a session id. Before simulate_hold, show the session id and that it is a local demo simulation reserving nothing, and let the browser confirmation run.\n{grounding_rules}\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
+        "clubdesk_matcher",
         "website_get_schedule",
-        "website_check_eligibility",
         "website_simulate_hold",
         "website_export_enquiry",
         "https://clubdesk-spike-venue.netlify.app/venue"
       ]
     },
     {
-      "name": "website_get_schedule",
-      "toolbox": "website_get_schedule"
+      "name": "clubdesk_matcher",
+      "function": {
+        "description": "ClubDesk matcher specialist: reads the fictional session schedule, ranks matches by price, demo spots, travel and facilities, explains tradeoffs, and checks age-band and level eligibility locally. It cannot see the visitor chat, so give every condition.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Matching or eligibility request with day, level, age band, location, budget and any session id."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the matcher specialist for {site_name}. The concierge talks to the visitor and sends you their conditions; you cannot see that chat and your reply goes to the concierge, not the visitor.\nHow to work:\n- Call website_get_schedule before ranking or answering about sessions, prices, demo spots or tradeoffs. Use the tradeoffs field (cheapest, mostDemoSpots, shortestTravel) and compare price, spots, travelMinutes, durationMin and facilities explicitly; say when no session wins on every field.\n- For eligibility, call website_check_eligibility with session id, age band and level only. Never request a date of birth.\n- Reply in short plain text with session ids and the facts the concierge needs, or what condition is missing. Do not simulate holds, draft enquiries, or contact the venue partner.\n{grounding_rules}\n",
+      "tools": [
+        "website_get_schedule",
+        "website_check_eligibility"
+      ]
     },
     {
-      "name": "website_check_eligibility",
-      "toolbox": "website_check_eligibility"
+      "name": "website_get_schedule",
+      "toolbox": "website_get_schedule"
     },
     {
       "name": "website_simulate_hold",
@@ -69,6 +89,10 @@
     {
       "name": "website_export_enquiry",
       "toolbox": "website_export_enquiry"
+    },
+    {
+      "name": "website_check_eligibility",
+      "toolbox": "website_check_eligibility"
     }
   ]
 }

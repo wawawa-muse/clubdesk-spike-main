@@ -1,3 +1,7 @@
-# ClubDesk spike
+# ClubDesk
 
-Fictional-data technical spike for the Open Agentic Web Challenge. Not a real booking site. Partner venue is at https://clubdesk-spike-venue.netlify.app/venue locally; replace with the public HTTPS network URL and origin in the hocon tools/link_labels and manifest allowed_peers before hosting, then rebuild.
+Fictional-data agentic website for the Open Agentic Web Challenge. Not a real booking site: no payment, no real reservation, no personal data.
+
+Two agents: `clubdesk_assistant` (concierge: visitor chat, simulated hold, enquiry draft, venue partner) delegates matching and eligibility to `clubdesk_matcher` (schedule ranking, tradeoffs, local age-band eligibility). Partner venue network: https://clubdesk-spike-venue.netlify.app/venue (origin in manifest `allowed_peers`).
+
+Rebuild: `node ../official/skills/agentify-website/scripts/build_network.mjs clubdesk.hocon --manifest agent-manifest.json`
