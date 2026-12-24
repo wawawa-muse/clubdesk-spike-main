@@ -1,0 +1,81 @@
+{
+  "brand": "ClubDesk Assistant",
+  "networks": [
+    {
+      "name": "clubdesk",
+      "front_man": "clubdesk_assistant",
+      "hocon": "./clubdesk.network.json",
+      "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find a beginner Saturday class for an adult under $20 near the harbour.",
+        "Which teen classes run on Sunday, and what are the tradeoffs?",
+        "Check whether an adult beginner can join session CD-101.",
+        "Simulate holding a place in session CD-101, then draft an enquiry.",
+        "Can you pay the club and guarantee my place?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:18082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clubdesk",
+    "front_man": "clubdesk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clubdesk",
+        "front_man": "clubdesk_assistant",
+        "aliases": [
+          "clubdesk",
+          "clubdesk_assistant"
+        ],
+        "url": "clubdesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_schedule",
+      "check_eligibility",
+      "simulate_hold",
+      "export_enquiry"
+    ]
+  }
+}

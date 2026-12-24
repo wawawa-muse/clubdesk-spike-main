@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClubDesk</title><link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script><script type="module" src="site.js"></script>
+<style>body{margin:0 auto;max-width:1100px;padding:24px 16px;font:16px/1.5 system-ui,sans-serif} table{border-collapse:collapse} td,th{border:1px solid #ccc;padding:6px 10px}</style></head>
+<body><header><h1>ClubDesk</h1><p>Compare fictional club sessions across independent club and venue sites, check eligibility locally, and draft an enquiry.</p><p><strong>Technical spike with fictional data.</strong> Nothing here is a real booking or payment.</p></header>
+<main><section><h2>Sessions (fictional)</h2><div id="sessions"></div><h2>Zero-key guided demo</h2><p>Runs the same get_schedule action locally, with no model key. The assistant below is the BYOK model path.</p><button id="zero-key-demo" type="button">Run zero-key demo</button><pre id="zero-key-out"></pre></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask ClubDesk</h2>
+  <p>Compare fictional club sessions across independent club and venue sites, check eligibility locally, and draft an enquiry.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main></body></html>
