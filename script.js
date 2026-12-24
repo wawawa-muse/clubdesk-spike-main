@@ -17,7 +17,7 @@ export class App {
         (!args.ageBand || s.ageBands.includes(args.ageBand)) &&
         (!args.location || s.location===args.location) &&
         (args.maxPrice===undefined || s.price<=args.maxPrice));
-      return {ok:true, fictional:true, sessions:rows, venuePartner:{name:"Demo Community Venue",link:"http://localhost:18082/"}, note:"Prices are fictional demo prices in dollars. Spots are demo data, not live availability."};
+      return {ok:true, fictional:true, sessions:rows, venuePartner:{name:"Demo Community Venue",link:"https://clubdesk-spike-venue.netlify.app/"}, note:"Prices are fictional demo prices in dollars. Spots are demo data, not live availability."};
     },
     checkEligibility(args){
       const s=App.SESSIONS.find(x=>x.id===args.sessionId);

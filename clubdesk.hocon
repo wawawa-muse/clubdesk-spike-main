@@ -13,7 +13,7 @@
     "max_steps": 12,
     "cruse": {"version": 1},
     "link_labels": {
-        "http://localhost:18082/venue": "Demo Community Venue"
+        "https://clubdesk-spike-venue.netlify.app/venue": "Demo Community Venue"
     },
 
     "commondefs": {
@@ -48,7 +48,7 @@ You are the assistant on the {site_name} website. You help visitors compare fict
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_schedule", "website_check_eligibility", "website_simulate_hold", "website_export_enquiry", "http://localhost:18082/venue"]
+            "tools": ["website_get_schedule", "website_check_eligibility", "website_simulate_hold", "website_export_enquiry", "https://clubdesk-spike-venue.netlify.app/venue"]
         }
     ]
 }

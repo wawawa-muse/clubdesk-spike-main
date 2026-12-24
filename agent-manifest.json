@@ -24,7 +24,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:18082"
+    "https://clubdesk-spike-venue.netlify.app"
   ],
   "peer_policy": {
     "mode": "closed",
