@@ -9,14 +9,22 @@ jobs:
         with:
           node-version: 22
       - run: git clone https://github.com/cognizant-ai-labs/agentic-web /tmp/agentic-web
-      - name: Run conformance check
+      - name: Run full conformance check (no API key)
         run: |
           set +e
-          node /tmp/agentic-web/conformance/check_site.mjs https://wawawa-muse.github.io/clubdesk-spike-main/ --scripted-only --chrome $(which google-chrome || which chromium || which chromium-browser) 2>&1 | tee conformance.log
-          echo "check_exit=${PIPESTATUS[0]}" | tee -a conformance.log
+          node /tmp/agentic-web/conformance/check_site.mjs https://wawawa-muse.github.io/clubdesk-spike-main/ --chrome $(which google-chrome || which chromium || which chromium-browser) 2>&1 | tee conformance-full.log
+          echo "check_exit=${PIPESTATUS[0]}" | tee -a conformance-full.log
+          exit 0
+      - name: Run scripted-only conformance check
+        run: |
+          set +e
+          node /tmp/agentic-web/conformance/check_site.mjs https://wawawa-muse.github.io/clubdesk-spike-main/ --scripted-only --chrome $(which google-chrome || which chromium || which chromium-browser) 2>&1 | tee conformance-scripted.log
+          echo "check_exit=${PIPESTATUS[0]}" | tee -a conformance-scripted.log
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: conformance-log
-          path: conformance.log
+          name: conformance-logs
+          path: |
+            conformance-full.log
+            conformance-scripted.log
