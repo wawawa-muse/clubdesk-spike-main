@@ -1,6 +1,8 @@
 {
   "version": 1,
   "networks": {
-    "clubdesk": {}
+    "clubdesk": {
+      "deadline_desk": "https://deadline-desk-agent.pages.dev/deadline_desk"
+    }
   }
 }

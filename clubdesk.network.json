@@ -1,12 +1,13 @@
 {
   "metadata": {
-    "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry.",
+    "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry. Optionally ask Deadline Desk about open contests and back-planned preparation dates.",
     "sample_queries": [
       "Find a beginner Saturday class for an adult under $20 near the harbour, and explain the tradeoffs.",
       "Which teen classes run on Sunday, and which is cheapest versus closest?",
       "Check whether an adult beginner can join session CD-101.",
       "Simulate holding a place in session CD-101, then draft an enquiry.",
       "What step-free venue slots does the partner venue offer on Saturday?",
+      "Find an open contest our club could enter in the next four weeks, and plan when to start.",
       "Can you pay the club and guarantee my place?"
     ]
   },
@@ -18,7 +19,8 @@
     "version": 1
   },
   "link_labels": {
-    "https://clubdesk-spike-venue.netlify.app/venue": "Demo Community Venue"
+    "https://clubdesk-spike-venue.netlify.app/venue": "Demo Community Venue",
+    "https://deadline-desk-agent.pages.dev/deadline_desk": "Deadline Desk"
   },
   "commondefs": {
     "replacement_strings": {
@@ -32,7 +34,7 @@
     {
       "name": "clubdesk_assistant",
       "function": {
-        "description": "ClubDesk concierge: talks to the visitor, delegates matching and eligibility to clubdesk_matcher, simulates a local hold, drafts enquiries, and asks the venue partner about public slots.",
+        "description": "ClubDesk concierge: talks to the visitor, delegates matching and eligibility to clubdesk_matcher, simulates a local hold, drafts enquiries, asks the venue partner about public slots, and optionally asks Deadline Desk about open contests and preparation deadlines.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -46,13 +48,14 @@
           ]
         }
       },
-      "instructions": "\nYou are the concierge assistant on the {site_name} website. You help visitors compare fictional club sessions across independent club and venue sites.\nHow to work:\n- For finding, comparing or ranking sessions, and for eligibility checks, always ask clubdesk_matcher. It cannot see this chat: put every condition the visitor gave (day, level, age band, location, budget, session id) in one request. Its reply is a tool result: pass on its facts and tradeoffs, or ask the visitor for what is missing.\n- For venue availability, capacity, step-free access or facilities, ask venue what public slots it offers.\n- You may call website_get_schedule only to confirm a session id or get the venue partner link; ranking and eligibility belong to clubdesk_matcher.\n- Only you simulate a hold or draft an enquiry, with website_simulate_hold and website_export_enquiry, after the visitor picks a session id. Before simulate_hold, show the session id and that it is a local demo simulation reserving nothing, and let the browser confirmation run.\n{grounding_rules}\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the concierge assistant on the {site_name} website. You help visitors compare fictional club sessions across independent club and venue sites.\nHow to work:\n- For finding, comparing or ranking sessions, and for eligibility checks, always ask clubdesk_matcher. It cannot see this chat: put every condition the visitor gave (day, level, age band, location, budget, session id) in one request. Its reply is a tool result: pass on its facts and tradeoffs, or ask the visitor for what is missing.\n- For venue availability, capacity, step-free access or facilities, ask venue what public slots it offers.\n- For open contests, hackathons or back-planned preparation dates, optionally ask Deadline Desk. Send only the contest interest and date window, never personal data. It is optional and read-only for ClubDesk: if the visitor declines or it does not answer, say so and continue with ClubDesk sessions. Its deadline labels are Japan time; do not present them as ClubDesk enrolment deadlines. Deadline Desk data may be a stale snapshot (2026-12-01, stale=true): if its reply says stale or gives a checked date, label the result stale, give the official link, and do not present it as current. Do not claim a public MCP facade; its manifest says public_mcp_facade=false.\n- You may call website_get_schedule only to confirm a session id or get the venue partner link; ranking and eligibility belong to clubdesk_matcher.\n- Only you simulate a hold or draft an enquiry, with website_simulate_hold and website_export_enquiry, after the visitor picks a session id. Before simulate_hold, show the session id and that it is a local demo simulation reserving nothing, and let the browser confirmation run.\n{grounding_rules}\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "clubdesk_matcher",
         "website_get_schedule",
         "website_simulate_hold",
         "website_export_enquiry",
-        "https://clubdesk-spike-venue.netlify.app/venue"
+        "https://clubdesk-spike-venue.netlify.app/venue",
+        "https://deadline-desk-agent.pages.dev/deadline_desk"
       ]
     },
     {

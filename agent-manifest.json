@@ -5,7 +5,7 @@
       "name": "clubdesk",
       "front_man": "clubdesk_assistant",
       "hocon": "./clubdesk.network.json",
-      "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry.",
+      "description": "Match your time, level, age band, location and budget across independent club and venue sites, check eligibility and draft an enquiry. Optionally ask Deadline Desk about open contests and back-planned preparation dates.",
       "tags": [
         "agentified-website"
       ],
@@ -15,6 +15,7 @@
         "Check whether an adult beginner can join session CD-101.",
         "Simulate holding a place in session CD-101, then draft an enquiry.",
         "What step-free venue slots does the partner venue offer on Saturday?",
+        "Find an open contest our club could enter in the next four weeks, and plan when to start.",
         "Can you pay the club and guarantee my place?"
       ]
     }
@@ -25,12 +26,13 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://clubdesk-spike-venue.netlify.app"
+    "https://clubdesk-spike-venue.netlify.app",
+    "https://deadline-desk-agent.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+    "note": "Calls only the partner sites in allowed_peers (Demo Community Venue and Deadline Desk), after the visitor agrees, plus page-local actions. Deadline Desk is optional: declining sends it no request and ClubDesk sessions still work."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
